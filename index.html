@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 3.8 Standards Alignment - Understanding AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        .lesson-info {
+            font-size: 1em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        .content {
+            padding: 40px;
+        }
+        .intro {
+            background: #e8f4f8;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 5px solid #2196F3;
+            margin-bottom: 30px;
+        }
+        .intro p {
+            margin: 10px 0;
+        }
+        .standards-selector {
+            margin-bottom: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .standards-selector label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        .standards-selector select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+        .standards-content {
+            display: none;
+        }
+        .standards-content.active {
+            display: block;
+        }
+        .standard-section {
+            margin-bottom: 40px;
+        }
+        .standard-section h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        .standard-section h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 30px 0 15px 0;
+        }
+        .alignment-note {
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        .standard-item {
+            background: #f9f9f9;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+        .standard-code {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+        }
+        .standard-description {
+            margin: 12px 0;
+            color: #555;
+            font-size: 1.05em;
+        }
+        .lesson-mapping {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .lesson-mapping strong {
+            color: #2e7d32;
+        }
+        ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .print-button:hover {
+            background: #764ba2;
+        }
+        @media print {
+            .print-button, .standards-selector {
+                display: none;
+            }
+            .standards-content {
+                display: block !important;
+            }
+        }
+    </style>
+    <script>
+        function showStandards(value) {
+            var contents = document.getElementsByClassName('standards-content');
+            for (var i = 0; i < contents.length; i++) {
+                contents[i].classList.remove('active');
+            }
+            if (value) {
+                document.getElementById(value).classList.add('active');
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>State Standards Alignment</h1>
+            <div class="subtitle">Understanding AI: A Conceptual Approach</div>
+            <div class="lesson-info">Chapter 3, Lesson 3.8: Building Simulations with AI</div>
+        </div>
+
+        <button class="print-button" onclick="window.print()">🖨️ Print Standards</button>
+
+        <div class="content">
+            <div class="intro">
+                <p><strong>Lesson 3.8</strong> is a Lab Day where students build interactive simulations using AI as a collaborative problem-solving partner. Students apply all their Chapter 3 prompt engineering skills—iteration, evaluation, context decisions, and editorial judgment—to create web-based visualizations, calculators, or interactive demonstrations. They experience the complete cycle of technical development with AI, including the inevitable debugging and troubleshooting that comes with building something functional. Students learn that struggle is normal, persistence is essential, and that AI dramatically accelerates development even when challenges arise.</p>
+            </div>
+
+            <div class="standards-selector">
+                <label for="standards-select">Select Standards Framework:</label>
+                <select id="standards-select" onchange="showStandards(this.value)">
+                    <option value="">-- Choose State Standards --</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="california">California</option>
+                    <option value="florida">Florida</option>
+                    <option value="newyork">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="northcarolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                    <option value="virginia">Virginia</option>
+                    <option value="washington">Washington</option>
+                    <option value="mississippi">Mississippi</option>
+                    <option value="colorado">Colorado</option>
+                    <option value="ccss">Common Core State Standards (CCSS) - ELA</option>
+                    <option value="ngss">Next Generation Science Standards (NGSS)</option>
+                    <option value="iste">ISTE Standards for Students</option>
+                    <option value="csta">CSTA K-12 Computer Science Standards</option>
+                    <option value="c3">C3 Framework for Social Studies</option>
+                    <option value="career">Career and Technical Education Standards</option>
+                </select>
+            </div>
+
+            <!-- ISTE Standards -->
+            <div id="iste" class="standards-content">
+                <div class="standard-section">
+                    <h2>ISTE Standards for Students</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 3.8 strongly aligns with ISTE standards by having students use technology as creative tools, engage in computational thinking, and develop problem-solving skills through iterative design. Students act as empowered learners who use AI to build functional artifacts while developing persistence and troubleshooting capabilities essential for technology-integrated work.
+                    </div>
+
+                    <h3>1. Empowered Learner</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">1a. Articulate and set personal learning goals</span>
+                        <div class="standard-description">Students articulate and set personal learning goals, develop strategies leveraging technology to achieve them and reflect on the learning process itself to improve learning outcomes.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students set specific goals for their simulation (what concept to visualize, what interactivity to create) and develop strategies for working with AI to achieve those goals. Field journal reflections require students to articulate what they learned about the problem-solving process, what iteration strategies worked, and what they would do differently—metacognitive learning about learning with AI.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">1b. Build networks and customize learning environments</span>
+                        <div class="standard-description">Students build networks and customize their learning environments in ways that support the learning process.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students customize their AI collaboration environment by developing personalized prompting strategies that work for their thinking style. The closing discussion creates a learning network where students share troubleshooting approaches, building collective knowledge about effective AI collaboration for technical work.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">1c. Use technology to seek feedback</span>
+                        <div class="standard-description">Students use technology to seek feedback that informs and improves their practice and to demonstrate their learning in a variety of ways.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students iteratively test their simulations, evaluate what works and what doesn't, and use AI to generate improved versions based on specific feedback about functionality. This rapid feedback-and-revision cycle is core to the lesson—students learn to articulate precise feedback ("the button should trigger X behavior but instead does Y") that enables productive iteration.
+                        </div>
+                    </div>
+
+                    <h3>4. Innovative Designer</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">4a. Know and use a deliberate design process</span>
+                        <div class="standard-description">Students know and use a deliberate design process for generating ideas, testing theories, creating innovative artifacts or solving authentic problems.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students follow a complete design process: (1) Planning—defining simulation purpose and core functionality, (2) Creating—prompting AI to generate initial version, (3) Testing—evaluating functionality against goals, (4) Iterating—debugging and refining through multiple cycles. This deliberate process teaches systematic problem-solving applicable beyond this specific task.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">4b. Select and use digital tools</span>
+                        <div class="standard-description">Students select and use digital tools to plan and manage a design process that considers design constraints and calculated risks.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students select AI as the appropriate tool for simulation development, understanding both its affordances (rapid prototyping, code generation) and constraints (requires clear direction, produces imperfect first versions, needs debugging). They manage the design process by deciding when to iterate on existing code vs. start fresh, balancing time constraints against desired functionality.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">4c. Develop, test and refine prototypes</span>
+                        <div class="standard-description">Students develop, test and refine prototypes as part of a cyclical design process.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> The entire lesson centers on prototype development and refinement. Students generate initial versions, test functionality, identify problems, prompt for improvements, test again—experiencing the cyclical nature of design work. Documentation of this process in field journals reinforces understanding that good design emerges through iteration, not perfection on first attempt.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">4d. Exhibit a tolerance for ambiguity and perseverance</span>
+                        <div class="standard-description">Students exhibit a tolerance for ambiguity, perseverance and the capacity to work with open-ended problems.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> This lesson explicitly develops tolerance for ambiguity and perseverance. Students are told upfront that struggle is expected, that "simple" things will be difficult, and that debugging takes persistence. The open-ended nature of simulation building—many possible approaches, no single correct solution—requires comfort with ambiguity. Field journal prompts specifically ask students to reflect on obstacles encountered and persistence strategies used.
+                        </div>
+                    </div>
+
+                    <h3>5. Computational Thinker</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">5a. Formulate problem definitions</span>
+                        <div class="standard-description">Students formulate problem definitions suited for technology-assisted methods such as data analysis, abstract models and algorithmic thinking in exploring and finding solutions.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students formulate problems in ways that AI can address—breaking down "I want a simulation that teaches about X" into specific, implementable features (user controls, visual outputs, calculations, interactivity). They learn to translate conceptual goals into concrete technical specifications that guide AI code generation.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">5b. Collect data or identify relevant data sets</span>
+                        <div class="standard-description">Students collect data or identify relevant data sets, use digital tools to analyze them, and represent data in various ways to facilitate problem-solving and decision-making.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students working on comparison simulations (planet sizes, star masses) or data visualizations identify what data they need and how to represent it meaningfully. They make decisions about how to display information (scales, colors, interactive elements) that facilitate understanding—applying data representation principles to make concepts clear.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">5c. Break problems into component parts</span>
+                        <div class="standard-description">Students break problems into component parts, extract key information, and develop descriptive models to understand complex systems or facilitate problem-solving.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students decompose simulation goals into components: What's the user input mechanism? What calculation or logic is needed? What visual output displays results? How do components connect? When debugging, they isolate which part isn't working (the slider moves but display doesn't update) rather than treating the whole simulation as broken—essential computational thinking skill.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">5d. Understand how automation works</span>
+                        <div class="standard-description">Students understand how automation works and use algorithmic thinking to develop a sequence of steps to create and test automated solutions.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students create automated systems (simulations that respond to user input without human intervention) and develop understanding of how code creates these automated behaviors. When debugging, they reason about algorithmic sequences—"when user clicks button, this should trigger that calculation, which updates this display"—developing algorithmic thinking through practical application.
+                        </div>
+                    </div>
+
+                    <h3>6. Creative Communicator</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">6a. Choose appropriate platforms and tools</span>
+                        <div class="standard-description">Students choose the appropriate platforms and tools for meeting the desired objectives of their creation or communication.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students choose simulation type (comparison visualization, interactive calculator, process demonstration, puzzle, data visualization, timeline) based on what best communicates their chosen concept. They make deliberate choices about interactive vs. static elements, visual vs. numerical displays—selecting tools and approaches that serve their communication goals.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">6d. Publish or present content</span>
+                        <div class="standard-description">Students publish or present content that customizes the message and medium for their intended audiences.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students create simulations designed for specific audiences (explaining concepts to learners, visualizing data for decision-makers, creating interactive puzzles for problem-solvers). Closing discussion includes sharing obstacles encountered—presenting technical work process to peers. Simulations themselves are published artifacts intended to communicate concepts interactively.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CSTA Standards -->
+            <div id="csta" class="standards-content">
+                <div class="standard-section">
+                    <h2>CSTA K-12 Computer Science Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 3.8 addresses multiple computer science standards through hands-on creation of interactive simulations. Students engage with algorithmic thinking, program development, troubleshooting, and iteration—core CS practices—while using AI as a collaborative coding partner. The lesson develops computational problem-solving skills essential for computer science education.
+                    </div>
+
+                    <h3>Algorithms and Programming (High School)</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">3A-AP-13</span>
+                        <div class="standard-description">Create prototypes that use algorithms to solve computational problems by leveraging prior student knowledge and personal interests.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students create functional simulation prototypes that use algorithms (calculations, logic, data processing) to solve problems relevant to their interests—visualizing science concepts, exploring mathematical relationships, demonstrating historical processes. They leverage prior knowledge from other classes and personal interests to choose meaningful simulation topics, making computational thinking personally relevant.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">3A-AP-16</span>
+                        <div class="standard-description">Design and iteratively develop computational artifacts for practical intent, personal expression, or to address a societal issue by using events to initiate instructions.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students design simulations with practical intent (teach a concept, visualize data, demonstrate a process) and iteratively develop them through multiple AI collaboration cycles. They use events (button clicks, slider adjustments, user inputs) to initiate computational instructions—fundamental programming concept applied through AI-assisted development. The iterative design process is explicit and documented.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">3A-AP-17</span>
+                        <div class="standard-description">Decompose problems into smaller components through systematic analysis, using constructs such as procedures, modules, and/or objects.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students decompose simulation goals into components: user interface elements, calculation logic, visual display, interactivity mechanisms. When troubleshooting, they systematically analyze which component isn't working—isolating problems rather than viewing the entire simulation as broken. This systematic decomposition is essential both for initial design and for effective debugging.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">3A-AP-18</span>
+                        <div class="standard-description">Create artifacts by using procedures within a program, combinations of data and procedures, or independent but interrelated programs.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students create interactive artifacts (simulations) that combine data (values, measurements, information) with procedures (calculations, visualizations, user interactions). While AI generates the code, students direct the creation of programs with multiple interrelated components working together—developing understanding of how complex programs are constructed from smaller pieces.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">3A-AP-21</span>
+                        <div class="standard-description">Evaluate and refine computational artifacts to make them more usable and accessible.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students iteratively evaluate their simulations (Does it work? Is it clear? Is it usable?) and prompt AI to refine them—improving functionality, clarity, and user experience. Discussion of obstacles and troubleshooting strategies develops systematic evaluation skills. Students learn that initial versions are rarely optimal and that refinement through testing and iteration creates usable products.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">3B-AP-16</span>
+                        <div class="standard-description">Demonstrate code reuse by creating programming solutions using libraries and APIs.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students work with AI-generated code that uses standard web APIs and libraries (HTML, CSS, JavaScript frameworks). While they may not write code from scratch, they learn to recognize and direct use of existing tools and libraries—understanding that modern programming involves leveraging existing resources rather than building everything from scratch.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">3B-AP-21</span>
+                        <div class="standard-description">Develop and use a series of test cases to verify that a program performs according to its design specifications.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students test their simulations systematically: Does each button work? Do calculations produce correct results? Does visual output match expectations? They develop informal test cases ("when I click this, that should happen") and verify functionality against their design specifications. When tests fail, they use results to guide debugging—essential software development practice.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">3B-AP-22</span>
+                        <div class="standard-description">Modify an existing program to add additional functionality and discuss intended and unintended implications.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students modify AI-generated code by requesting changes and additions, experiencing how new features can have unintended consequences (adding one thing breaks another). They discuss these experiences in closing discussion—learning that program modification requires careful consideration of how components interact. This develops awareness that code changes have ripple effects.
+                        </div>
+                    </div>
+
+                    <h3>Impacts of Computing (High School)</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">3A-IC-27</span>
+                        <div class="standard-description">Use tools and methods for collaboration on a project to increase connectivity of people in different cultures and career fields.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students collaborate with AI—a tool that enables people without extensive coding background to create functional software. This changes who can build computational artifacts, increasing connectivity across fields. Students from various backgrounds (science students building physics simulations, history students creating timelines, math students developing calculators) all use same collaborative AI tool—demonstrating how technology enables participation across disciplines.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CCSS Standards -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards - English Language Arts</h2>
+                    
+                    <div class="alignment-note">
+                        While Lesson 3.8 focuses on simulation building, it strongly aligns with ELA standards through emphasis on clear communication, precise problem articulation, and collaborative discussion. Students must communicate technical problems clearly, reflect on their process in writing, and participate in discussion about troubleshooting strategies—all core literacy skills.
+                    </div>
+
+                    <h3>Speaking and Listening (Grades 9-10)</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">SL.9-10.1</span>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners on grades 9-10 topics, texts, and issues, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Closing discussion requires students to share obstacles encountered and strategies tried, building on peers' experiences to develop collective problem-solving knowledge. Students must articulate technical problems clearly and listen to others' approaches—collaborative discussion applied to computational thinking and troubleshooting.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">SL.9-10.4</span>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically such that listeners can follow the line of reasoning and the organization, development, substance, and style are appropriate to purpose, audience, and task.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> When sharing obstacles in discussion, students must present technical problems clearly enough that peers understand the issue, what was tried, and whether it worked. This requires organizing technical information logically and presenting it concisely—presentation skills applied to problem-solving narratives.
+                        </div>
+                    </div>
+
+                    <h3>Writing Standards (Grades 9-10)</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">W.9-10.4</span>
+                        <div class="standard-description">Produce clear and coherent writing in which the development, organization, and style are appropriate to task, purpose, and audience.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Field journal reflections require clear documentation of the building and troubleshooting process. Students must organize their reflection to address multiple prompts (obstacles, strategies, process insights, AI partnership experience) coherently. Technical writing about problem-solving requires clarity and precision—writing skills essential for STEM fields.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">W.9-10.10</span>
+                        <div class="standard-description">Write routinely over extended time frames (time for research, reflection, and revision) and shorter time frames (a single sitting or a day or two) for a range of tasks, purposes, and audiences.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students write throughout the lesson: documenting process during building time, reflecting in field journal at end of class. They write for different purposes (documentation vs. reflection) and audiences (themselves for future reference, teacher for assessment, potentially peers for sharing). Routine writing in technical contexts builds versatility.
+                        </div>
+                    </div>
+
+                    <h3>Language Standards (Grades 9-10)</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">L.9-10.6</span>
+                        <div class="standard-description">Acquire and use accurately general academic and domain-specific words and phrases, sufficient for reading, writing, speaking, and listening at the college and career readiness level; demonstrate independence in gathering vocabulary knowledge when considering a word or phrase important to comprehension or expression.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students acquire and use technical vocabulary (simulation, iteration, debugging, functionality, interactivity, algorithm, troubleshooting) in context of authentic technical work. They must use this vocabulary precisely when communicating with AI ("the button should trigger X function") and when discussing problems with peers—developing domain-specific language essential for technology fields.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- NGSS Standards -->
+            <div id="ngss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Next Generation Science Standards (NGSS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 3.8 aligns with NGSS practices and crosscutting concepts, particularly for students building science-related simulations. The lesson emphasizes using computational thinking, developing and using models, and engaging in iterative design—core science and engineering practices applicable across disciplines.
+                    </div>
+
+                    <h3>Science and Engineering Practices (High School)</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">Practice 2: Developing and Using Models</span>
+                        <div class="standard-description">Develop and use models to represent, understand, and predict phenomena.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students building science simulations create models (planet size comparisons, stellar properties, scientific processes, data relationships) that represent phenomena in simplified, interactive form. These models help understand concepts by making abstract ideas concrete and visible—fundamental scientific practice applied through computational tools.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">Practice 5: Using Mathematics and Computational Thinking</span>
+                        <div class="standard-description">Use mathematical and computational thinking to represent and analyze data, create models, solve problems, and understand relationships.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students use computational thinking throughout: decomposing problems, creating algorithms (via AI), testing solutions, debugging systematically. Simulations involving calculations (speeds, sizes, proportions, rates) apply mathematical thinking to represent relationships. Students learn that computation can illuminate patterns and relationships in data.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">Practice 6: Constructing Explanations and Designing Solutions</span>
+                        <div class="standard-description">Construct explanations and design solutions using evidence-based reasoning, models, and engineering design practices.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students design solutions (functional simulations) using iterative engineering design process: identify problem → develop prototype → test → refine based on evidence of what works/doesn't work → iterate. Documentation of troubleshooting process shows evidence-based reasoning about why changes were needed and whether solutions worked—engineering practice applied to software development.
+                        </div>
+                    </div>
+
+                    <h3>Crosscutting Concepts (High School)</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">Systems and System Models</span>
+                        <div class="standard-description">Use models to represent systems and their interactions, and use these models to understand and predict behavior.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Simulations are system models with interacting components: user inputs affect calculations which update displays which inform user understanding. Students learn that systems have interconnected parts—changing one component affects others (adding features can break existing functionality). This systems thinking is essential for understanding both technical and scientific systems.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">Cause and Effect</span>
+                        <div class="standard-description">Identify cause and effect relationships in systems, including feedback loops and stability.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Debugging requires causal reasoning: "When I click button (cause), display should update (effect), but it doesn't—why?" Students trace cause-effect chains in their code, identifying where expected relationships break down. This logical reasoning about causation is fundamental to both programming and scientific thinking.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Career Standards -->
+            <div id="career" class="standards-content">
+                <div class="standard-section">
+                    <h2>Career and Technical Education Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 3.8 develops career-ready skills essential for technology fields and modern workplaces: problem-solving, persistence through obstacles, technical communication, iterative development, and collaboration with AI tools. Students gain practical experience with workflows and mindsets valued across industries.
+                    </div>
+
+                    <h3>Career Development Standards</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">MS-CTE.1</span>
+                        <div class="standard-description">Demonstrate employability skills required by business and industry including communication, critical thinking, and adaptability.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students develop multiple employability skills: clear technical communication (articulating problems to AI), critical thinking (diagnosing why code doesn't work), adaptability (trying different approaches when initial strategies fail). These skills are explicitly taught and practiced through authentic technical work—not abstract lessons about employability, but real application in problem-solving context.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">MS-CTE.3</span>
+                        <div class="standard-description">Apply technical skills and knowledge to solve real-world problems and develop strategies for future success.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students apply prompt engineering and problem-solving skills to create functional artifacts that serve real purposes (teaching concepts, visualizing data, demonstrating processes). They develop troubleshooting strategies transferable to future technical work: systematic testing, clear problem articulation, incremental development, persistence through obstacles—strategies for success in any technical field.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">MS-CTE.5</span>
+                        <div class="standard-description">Understand the role of technology in career success and demonstrate appropriate use of technology in career settings.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students directly experience how AI tools change career possibilities—they build functional simulations without extensive coding training, demonstrating how AI collaboration enables people to create beyond their individual technical expertise. Understanding that modern work involves human-AI partnership prepares students for technology-integrated careers across all fields.
+                        </div>
+                    </div>
+
+                    <h3>Information Technology Standards</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">IT.HS.1</span>
+                        <div class="standard-description">Demonstrate effective problem-solving and decision-making in IT contexts.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Entire lesson centers on IT problem-solving: diagnosing why code doesn't work, deciding whether to iterate or start fresh, determining what information AI needs, choosing between competing solutions. Students make dozens of micro-decisions throughout building process, developing decision-making capacity essential for IT work.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">IT.HS.3</span>
+                        <div class="standard-description">Demonstrate effective collaboration and communication in technical teams.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students collaborate with AI as technical partner—learning to communicate technical requirements clearly, provide precise feedback, interpret responses, and direct iterative development. Closing discussion develops ability to share technical challenges with peers, building collective knowledge through collaborative problem-solving—teamwork skills essential in technical fields.
+                        </div>
+                    </div>
+
+                    <h3>Engineering and Technology Standards</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">ENG.HS.2</span>
+                        <div class="standard-description">Apply engineering design processes to develop solutions to technical problems.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students follow complete engineering design cycle: define problem (what simulation to build), develop solutions (initial prototype), test (does it work?), evaluate (what needs improvement?), refine (iterate with AI), repeat. They experience that engineering is iterative, that first solutions rarely work perfectly, and that systematic testing and refinement produce quality outcomes—fundamental engineering mindset.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Colorado Standards -->
+            <div id="colorado" class="standards-content">
+                <div class="standard-section">
+                    <h2>Colorado Academic Standards (CAS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 3.8 aligns with Colorado standards across multiple content areas: Computer Science (computational thinking, program development), Career Development (problem-solving, technology use), and Mathematics (modeling, using tools strategically). The interdisciplinary nature reflects Colorado's emphasis on preparing students for success in technology-integrated contexts.
+                    </div>
+
+                    <h3>Computer Science - High School</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">CS.HS.1.1</span>
+                        <div class="standard-description">Design and iteratively develop computational artifacts for practical intent or to address a societal issue.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students design simulations with practical intent (teach concepts, visualize data, demonstrate processes) and iteratively develop them through multiple collaboration cycles with AI. The emphasis on iteration—testing, debugging, refining—teaches that computational artifact development is rarely linear but requires persistent refinement toward goals.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">CS.HS.1.2</span>
+                        <div class="standard-description">Decompose problems and subproblems into parts to facilitate the design, implementation, and review of programs.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students decompose simulation goals into components (user interface, logic/calculations, visual display, interactivity) and further decompose when debugging (which specific part isn't working?). This systematic decomposition enables both initial design and effective troubleshooting—essential computational thinking skill explicitly practiced.
+                        </div>
+                    </div>
+
+                    <h3>Career Development - High School</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">CD.HS.1.1</span>
+                        <div class="standard-description">Evaluate how technology affects personal, community and career choices.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students experience how AI technology enables new possibilities—building functional software without extensive programming background. Field journal prompts ask students to reflect on speed advantage despite challenges, helping them understand that AI changes what individuals can accomplish and thus affects career possibilities across fields.
+                        </div>
+                    </div>
+
+                    <h3>Mathematics - High School</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">MP.4: Model with mathematics</span>
+                        <div class="standard-description">Mathematically proficient students can apply the mathematics they know to solve problems arising in everyday life, society, and the workplace.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students building simulations involving calculations (comparisons, rates, proportions, scaling) apply mathematics to model real phenomena. They create mathematical models that make abstract relationships concrete and interactive—using computation to enhance mathematical understanding and communication.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">MP.5: Use appropriate tools strategically</span>
+                        <div class="standard-description">Mathematically proficient students consider the available tools when solving a mathematical problem.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.8 Alignment:</strong> Students strategically use AI as tool for simulation development, learning when to iterate on existing code vs. start fresh, when to add features incrementally vs. all at once, when to request explanations vs. just implementations. This strategic tool use—knowing not just how to use tools but when and why—is essential mathematical practice applicable beyond this lesson.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
